@@ -1,0 +1,48 @@
+
+    Login
+
+
+    bokningar
+
+
+    1. hämta alla bokningar - ADMIN - huvudmenyn - KLAR
+    2. hämta alla bokningar för en specifik användare (userId) - ADMIN - huvudmeny - KLAR
+    3. hämtar alla bokningar för den inloggade användaren - USER
+    4. hämta alla aktiva bokningar - ADMIN - huvudmeny - KLAR
+    5. hämtar enskild bokning med id - ADMIN - huvudmeny - EJ KLAR
+    6. skapa ny bokning - USER
+    7. uppdatera existerande bokning - ADMIN - (4)
+    8. returnerar en bokning - ADMIN (4) - lägg till meddelande/alert!
+    9. ta bort bokning med id - ADMIN (5) - lägg till meddelande/alert!
+
+
+
+    car
+
+    hämta alla bilar - gör klart boka-funktion
+    hämta bil med id - gör klart boka-funktion
+    uppdatera information för en specifik bil - skriv js-metod
+    ta bort bil baserat på id
+    lägg till ny bil och bifoga bild
+
+    user
+
+    hämta alla användare
+    hämta användare med id
+    uppdatera befintlig användare -
+    skapa ny användare - Klar
+    radera användare med id - Klar?
+
+
+
+    ATT GÖRA
+    -rätta/strukturera kod
+
+
+
+
+<td><button class="btn2" onclick="renderUpdateBooking(${booking.id})">Uppdatera</button></td>
+<td><button class="btn2" onclick="returnBooking(${booking.id})">Returnera</button></td>
+
+    import org.springframework.boot.SpringApplication;
+    import org.springframework.boot.autoconfigure.SpringBootApplication;

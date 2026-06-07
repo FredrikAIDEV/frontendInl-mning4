@@ -1,0 +1,312 @@
+h1{
+font-family: 'Courier New', Courier, monospace;;
+color: Chartreuse;
+padding:10px;
+}
+h2{
+font-family: 'Trebuchet MS', Arial, sans-serif;
+color: Navy;
+padding: 12px;
+}
+h3{
+font-family: Verdana, Geneva, sans-serif;;
+color: Coral;
+padding: 14px;
+}
+h4{
+font-family: Tahoma, Geneva, sans-serif;;
+color: DarkCyan;
+padding: 16px;
+}
+p{
+font-family: Arial, Helvetica, sans-serif;
+flex:3;
+}
+.btn1{
+background-color: HotPink;
+padding: 10px;
+border: 3px dotted black;
+border-radius: 25px;
+margin: 20px;
+}
+.btn2{
+background-color: Brown;
+padding: 10px;
+border: 3px solid black;
+border-radius: 20px;
+margin: 20px;
+}
+.btn3{
+background-color: Green;
+padding: 10px;
+border: double;
+border-radius: 15px;
+margin: 20px;
+}
+.btn4{
+background-color: IndianRed;
+padding: 10px;
+border: double;
+border-radius: 10px;
+margin: 20px;
+}
+.btn1, .btn2, .btn3, .btn4{
+box-shadow: 0 4px 10px;
+}
+.btn1:hover, .btn2:hover, .btn3:hover, .btn4:hover {
+cursor: pointer;
+}
+.table1{
+border-collapse: collapse;
+width: 200px;
+text-align: center;
+margin-top: 20px;
+}
+.table1 tr:nth-child(odd){
+background-color: lightblue;
+}
+.table1 tr:hover{
+background-color: lightyellow;
+}
+
+.table2{
+border-collapse: collapse;
+border-spacing: 10px;
+width: 1000px;
+text-align: left;
+margin-top: 20px;
+}
+.table2 td:nth-child(odd), .table2 th:nth-child(odd){
+background-color: lightblue;
+}
+.table2 td:hover, .table2 th:hover{
+background-color: lightyellow;
+}
+.table1 th, .table1 td, .table2 th, .table2 td{
+border: 2px solid black;
+padding: 10px;
+}
+.panel1{
+animation-delay:0s;
+background-image:url("/Images/GustafsPingla.webp");
+background-size:contain;
+background-repeat: no-repeat;
+background-position: center bottom;
+background-color: rgb(246,246,246);
+background-size:40%;
+border: 2px;
+border-style:solid;
+}
+.panel2{
+background: red;
+animation-delay:10s;
+background-image:url("/Images/mimikry-1024x536.webp");
+background-size:contain;
+background-repeat: no-repeat;
+background-position: center bottom;
+}
+.panel3{
+animation-delay:20s;
+background-image:url("/Images/conjuring-last-rites.webp");
+background-size:contain;
+background-repeat: no-repeat;
+background-position: center bottom;
+background-size:40%;
+border: 2px;
+border-style:solid;
+}
+
+.panel{
+position:absolute;
+width:100%;
+height:100%;
+box-sizing:border-box;
+border-radius:15px;
+opacity:0;
+animation-name: fadePanels;
+animation-duration: 30s;
+animation-iteration-count: infinite;
+
+}
+
+#paneler{
+width:400px;
+height:300px;
+margin: 40px auto;
+position:relative;
+overflow:hidden;
+}
+
+@keyframes fadePanels{
+0%{
+opacity:0;
+    }
+5%{
+opacity:1;
+    }
+30%{
+opacity:1;
+    }
+35%{
+opacity:0;
+    }
+100%{
+opacity:0;
+    }
+}
+
+input[type=text]{
+width: 300px;
+border-radius: 2px;
+border: 2px solid blue;
+margin-top: 5px;
+margin-bottom: 15px;
+font-size: 16px;
+}
+input[type=number]{
+width: 300px;
+border-radius: 2px;
+border: 2px solid blue;
+margin-top: 5px;
+margin-bottom: 15px;
+font-size: 16px;
+}
+input[type=password]{
+width: 300px;
+border-radius: 2px;
+border: 2px solid blue;
+margin-top: 5px;
+margin-bottom: 15px;
+font-size: 16px;
+}
+input[type=date]{
+width: 300px;
+border-radius: 2px;
+border: 2px solid blue;
+margin-top: 5px;
+margin-bottom: 15px;
+font-size: 16px;
+}
+
+input[type=submit]{
+border-radius: 2px;
+border: 2px solid blue;
+width: 100px;
+margin: 15px;
+padding: 5px;
+}
+input[type=radio]{
+width:18px;
+height:18px;
+cursor:pointer;
+accent-color: blue;
+border: 2px solid blue;
+}
+.radio{
+display:flex;
+gap: 20px;
+align-items:center;
+}
+
+.label{
+width: 305px;
+align-items:center;
+gap:8px;
+display:flex;
+border: 2px solid;
+border-radius: 2px;
+font-size: 15px;
+color: white;
+background-color:blue;
+opacity: 0.7;
+text-align: center;
+justify-content: center;
+}
+
+.radio label{
+width: 140px;
+align-items:center;
+gap:8px;
+display:flex;
+border: 2px solid;
+border-radius: 2px;
+font-size: 15px;
+color: blue;
+opacity: 0.7;
+text-align: center;
+cursor:pointer;
+}
+form{
+display:flex;
+flex-direction: column;
+
+}
+.loader{
+border: 10px solid #ddd;
+border-top: 10px solid blue;
+border-radius: 50%;
+width: 100px;
+height: 100px;
+animation: spin 1s linear infinite;
+}
+@keyframes spin{
+0%{ transform: rotate(0deg);}
+100%{ transform: rotate(360deg)}
+}
+
+.topbar{
+display:flex;
+background-color: DarkGoldenRod;
+align-items:center;
+justify-content: space-between;
+padding: 10px;
+}
+.logo img{
+height:100px;
+}
+.header{
+display:flex;
+align-items:center;
+
+}
+
+.nav{
+display:flex;
+
+}
+
+.nav a{
+float: left;
+color: honeyDew;
+text-align: center;
+padding: 15px;
+background-color: DarkGoldenRod;
+
+
+}
+
+.nav a:hover{
+background-color: GoldenRod;
+align-items: center;
+justify-content: space-between;
+}
+
+.messageSuccess{
+display:none;
+border: 3px solid;
+padding: 10px;
+border-radius: 5px;
+width: 200px;
+font-weight: bold;
+background-color:lightgreen;
+}
+.messageError{
+border: 3px solid;
+padding: 10px;
+border-radius: 5px;
+width: 200px;
+font-weight: bold;
+background-color:red;
+}
+
+
