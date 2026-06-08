@@ -277,7 +277,7 @@ try{
     <td>${car.feature2}</td>
     <td>${car.feature3}</td>
     <td>${car.booked ? "Bokad" : "Ledig"}</td>
-    <td><button class="btn2" onclick="localStorage.setItem('selectedCarId', ${car.id}); window.location.hash='#/bokningar';">Boka</button></td>
+    <td><button class="btn3" onclick="localStorage.setItem('selectedCarId', ${car.id}); window.location.hash='#/bokningar';">Boka</button></td>
     </tr>
     `});
 
@@ -312,39 +312,45 @@ async function renderSelectedCar(event) {
     event.preventDefault();
 
     const id = document.getElementById("carId").value;
-
+    try{
     const response = await fetch(`http://localhost:8080/api/v1/cars/${id}`, {
-    headers: authHeader()});
+        headers: authHeader()});
 
-    const car = await response.json();
+        const car = await response.json();
 
-    document.getElementById("selectedCar").innerHTML= `
-    <table class="table2">
-    <tr>
-    <th>Namn</th>
-    <th>Modell</th>
-    <th>Typ</th>
-    <th>Pris</th>
-    <th>Funktion 1</th>
-    <th>Funktion 2</th>
-    <th>Funktion 3</th>
-    <th>Status</th>
-    <th>Uppdatera</th>
-    </tr>
-    <tr>
-        <td>${car.name}</td>
-        <td>${car.model}</td>
-        <td>${car.type}</td>
-        <td>${car.price}</td>
-        <td>${car.feature1}</td>
-        <td>${car.feature2}</td>
-        <td>${car.feature3}</td>
-        <td>${car.booked ? "Bokad" : "Ledig"}</td>
-        <td><button class="btn2" onclick="renderUpdateCar(${car.id})">Uppdatera</button></td>
+        document.getElementById("selectedCar").innerHTML= `
+        <table class="table2">
+        <tr>
+        <th>Namn</th>
+        <th>Modell</th>
+        <th>Typ</th>
+        <th>Pris</th>
+        <th>Funktion 1</th>
+        <th>Funktion 2</th>
+        <th>Funktion 3</th>
+        <th>Status</th>
+        <th>Uppdatera</th>
         </tr>
-        <table class="table2">`;
+        <tr>
+            <td>${car.name}</td>
+            <td>${car.model}</td>
+            <td>${car.type}</td>
+            <td>${car.price}</td>
+            <td>${car.feature1}</td>
+            <td>${car.feature2}</td>
+            <td>${car.feature3}</td>
+            <td>${car.booked ? "Bokad" : "Ledig"}</td>
+            <td><button class="btn3" onclick="renderUpdateCar(${car.id})">Uppdatera</button></td>
+            </tr>
+            <table class="table2">`;
 
+    }catch(error){
+    console.error(error);
+    document.getElementById("selectedCar").innerHTML="<p>Bilen hittades inte!</p>";
     }
+    }
+
+// Radera bil
 
 function renderDeleteCar() {
 
@@ -374,10 +380,9 @@ async function deleteCar(event){
         const response = await fetch(`http://localhost:8080/api/v1/cars/${id}`, {
         method: "DELETE",
         headers: authHeader()
-            }
-            );
+            });
         if(response.ok) {
-            document.getElementById("deletedCar").innerHTML = "<p>Bil är raderad!</p>";
+            document.getElementById("deletedCar").innerHTML = "<p>Bilen är raderad!</p>";
 
             }else {
             document.getElementById("deletedCar").innerHTML = "<p>Bilen hittades inte!</p>";
@@ -388,6 +393,10 @@ async function deleteCar(event){
         document.getElementById("deletedCar").innerHTML = "<p>FEL!</p>";
         }
 }
+
+//Lägg till bil
+
+
 function renderAddCar() {
 const option = document.getElementById("carOption");
 if(!isAdmin()) {
@@ -450,7 +459,7 @@ async function addCar(event){
              }
 }
 
-// --UPPDATERA BIL --RenderSelectedCar
+// --UPPDATERA BIL
 
 async function renderUpdateCar(id){
 const option = document.getElementById("carOption");
@@ -490,7 +499,7 @@ option.innerHTML = `<h2>Uppdatera biluppgifter</h2>
 
 
 }catch(error){
-console.log(error);
+console.error(error);
 option.innerHTML="<p>FEL!</p>";}
 }
 
@@ -521,7 +530,7 @@ if(response.ok){
     }
 }
 catch(error){
-    console.log(error);
+    console.error(error);
     document.getElementById("carUpdated").innerHTML="FEL!";
     }
 }
@@ -583,7 +592,7 @@ try{
 
     app.innerHTML = html;
 }catch(error) {
-console.log(error)
+console.error(error)
 app.innerHTML = "<h2>HITTAR INGA BOKNINGAR</h2>";
     }
 
@@ -640,6 +649,7 @@ html += `</table>
 
 app.innerHTML = html;
 }catch(error){
+console.error(error)
 app.innerHTML ="<h2>INGA AKTIVA BOKNINGAR</h2>";}
 
 }
@@ -668,7 +678,7 @@ async function renderSelectedBooking(event){
 event.preventDefault();
 
 const id = document.getElementById("bookingId").value;
-
+try{
 const response = await fetch(`http://localhost:8080/api/v1/bookings/${id}`,{
 headers: authHeader()});
 
@@ -689,12 +699,14 @@ document.getElementById("selectedBooking").innerHTML = `
                                <td>${booking.toDate}</td>
                                <td>${booking.userId}</td>
                                <td>${booking.carId}</td>
-                               <td>${booking.active ? "Aktiv" : "Ej aktiv"}</th>
+                               <td>${booking.active ? "Aktiv" : "Ej aktiv"}</td>
                               </tr>
                               </table>`;
 
-
-
+}catch(error){
+console.error(error);
+document.getElementById("selectedBooking").innerHTML = "<p>FEL!</p>";
+}
 }
 //-- skapa ny bokning - meny
 function renderCreateBooking(carId = ""){
@@ -759,8 +771,8 @@ try{
             headers: authHeader()
             });
             if(response.ok) {
-            option.innerHTML= "<p>Bokning raderad!</p>";
-            renderAllActiveBookings();
+            alert("bokning raderad!")
+            renderAllBookings();
             }else{
             option.innerHTML= "<p>Fel! bokningen kunde inte tas bort!</p>";
             }
@@ -811,22 +823,10 @@ try {
             <th>Bilens Id</th>
         </tr>
         <tr>
-            <td>
-            <input id="updateFromDate", type="date", value="${booking.fromDate}">
-            </td>
-
-            <td>
-            <input id="updateToDate", type="date", value="${booking.toDate}">
-            </td>
-
-            <td>
-            <input id="updateCarId", type="number", value="${booking.carId}">
-            </td>
-
-            <td>
-            <button class="btn3" type="submit">Spara</button>
-            </td>
-
+            <td><input id="updateFromDate", type="date", value="${booking.fromDate}"></td>
+            <td><input id="updateToDate", type="date", value="${booking.toDate}"></td>
+            <td><input id="updateCarId", type="number", value="${booking.carId}"></td>
+            <td><button class="btn3" type="submit">Spara</button></td>
         </tr>
         </table>
         </form>
@@ -975,7 +975,7 @@ try{
 
                     app.innerHTML = html;
                     }catch(error){
-                    console.log(error);
+                    console.error(error);
 
                     app.innerHTML = "<h2>Du har inga bokningar!</h2>";}
 }
@@ -983,7 +983,7 @@ try{
 
 //CUSTOMER FUNKTIONER
 
-//-- Hämta alla användare
+// Hämta alla användare
 async function renderAllCustomers(order= "asc") {
 
 const app = document.getElementById("customerOption");
@@ -1029,7 +1029,7 @@ try{
                 <td>${customer.role}</td>
 
                 <td><button class="btn3" onclick="renderUpdateCustomer(${customer.id})">Uppdatera</button></td>
-                <td><button class="btn3" onclick="deleteCustomer(${customer.id})">Radera</button></td>
+                <td><button class="btn2" onclick="deleteCustomer(${customer.id})">Radera</button></td>
                 </tr>
                 </div>`});
 
@@ -1039,11 +1039,11 @@ try{
                 app.innerHTML = html;
 
                 }catch(error){
-                console.log(error);
+                console.error(error);
                 app.innerHTML = "<h2>INGA KUNDER!</h2>"}
 }
 
-//-- hämta användare med id
+// hämta användare med id
 
 function renderCustomerWithId(){
 
@@ -1069,6 +1069,7 @@ async function renderSelectedCustomer(event) {
 event.preventDefault();
 
 const id = document.getElementById("customerId").value;
+try {
 const response = await fetch(`http://localhost:8080/api/v1/users/${id}`, {
 headers: authHeader()
 });
@@ -1096,15 +1097,17 @@ document.getElementById("SelectedCustomer").innerHTML= `
                                                     <td>${customer.email}</td>
                                                     <td>${customer.noOfOrders}</td>
                                                     <td>${customer.role}</td>
-                                                    <td><button class="btn2" onclick ="renderUpdateCustomer(${customer.id})">Uppdatera</button></td>
+                                                    <td><button class="btn3" onclick ="renderUpdateCustomer(${customer.id})">Uppdatera</button></td>
                                                     <td><button class="btn2" onclick ="deleteCustomer(${customer.id})">Radera</button></td>
                                                </tr>
                                                </table>`;
+}catch(error){
+console.error(error)
+document.getElementById("SelectedCustomer").innerHTML="<p>FEL!</p>";
+}
 }
 
-
-
-//-- skapa ny användare
+// skapa ny användare
 
 function renderCreateCustomer() {
 
@@ -1194,7 +1197,7 @@ console.error(error);
 }
 }
 
-//-- uppdatera befintlig användare -- knapp
+// uppdatera befintlig användare
 
 async function renderUpdateCustomer(id){
 const option = document.getElementById("customerOption");
